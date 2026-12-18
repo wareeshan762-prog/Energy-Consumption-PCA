@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Energy Analytics</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="container">
+
+        <h1>Energy Consumption Prediction</h1>
+        <p>Enter the feature values to predict energy consumption.</p>
+
+        <form method="POST" class="prediction-form">
+
+            {% for feature in features %}
+
+            <div class="form-group">
+
+                <label>{{ feature.replace('_', ' ') }}</label>
+
+                {% if feature in categories %}
+
+                <select name="{{ feature }}" required>
+                    {% for option in categories[feature] %}
+                    <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                </select>
+
+                {% else %}
+
+                <input type="number"
+                       name="{{ feature }}"
+                       step="any"
+                       required>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn">
+                Predict Energy Consumption
+            </button>
+
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result">
+            <h2>Predicted Energy Consumption</h2>
+            <h1>{{ prediction }} kWh</h1>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </section>
+
+    <footer>
+        Developed by Wareesha Ahmad | Internship Task 3
+    </footer>
+
+</body>
+</html>

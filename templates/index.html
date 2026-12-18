@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Consumption Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Energy Analytics</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Steel Industry Energy Consumption</h1>
+
+        <p>
+            An intelligent machine learning system for
+            analyzing and predicting industrial energy consumption
+            using regression models and PCA.
+        </p>
+
+        <a class="btn" href="/dashboard">View Dashboard</a>
+        <a class="btn" href="/predict">Predict Energy</a>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h2>Machine Learning</h2>
+            <p>Comparison of four regression models.</p>
+        </div>
+
+        <div class="card">
+            <h2>PCA Analysis</h2>
+            <p>Dimensionality reduction and feature analysis.</p>
+        </div>
+
+        <div class="card">
+            <h2>Live Prediction</h2>
+            <p>Predict energy consumption in real time.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        Developed by Wareesha Ahmad | Internship Task 3
+    </footer>
+
+</body>
+</html>
